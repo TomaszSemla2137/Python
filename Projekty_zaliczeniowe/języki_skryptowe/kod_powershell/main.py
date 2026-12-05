@@ -1,10 +1,15 @@
+#
 from concurrent.futures import ThreadPoolExecutor, as_completed
+#
 import json
+#
 import subprocess
+#
 from providers import BaseSystemProvider, WindowsProvider
+#
 from report import ReportBuilder, ReportWriter
 
-
+#
 def collect_audit_data(provider: BaseSystemProvider) -> dict:
     tasks = {
         "sys": provider.get_os_info,
