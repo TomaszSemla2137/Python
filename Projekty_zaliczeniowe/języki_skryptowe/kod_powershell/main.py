@@ -1,49 +1,50 @@
-# importuje do kodu bibliotekę podprocesów która pozwala mojemu programowi na komunikację z np. Powershellem
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import json
 import subprocess
-# Importuje klasę Path z wbudowanej biblioteki pathlib do nowoczesnej obsługi ścieżek plików i katalogów (zamiast operacji na zwykłych stringach)
-from pathlib import Path 
-#importuje klasę SystemDiagnosticReport z własnej klasy report do pobierania struktury pliku jaki będzie później generowany
-from report import SystemDiagnosticReport
+from providers import BaseSystemProvider, WindowsProvider
+from report import ReportBuilder, ReportWriter
 
-import tkinter as tk
-from tkinter import messagebox
 
-# funkcja główna uruchamiająca skrypty z adnotacją że nie ma zwracać żadnej wartości (void tutaj none)
-def sys_report() -> None: 
-# Ustalenie ścieżek względem katalogu, w którym znajduje się main.py
-    base_dir = Path(__file__).parent
-#tworzy ścieżki i zapisuje je pod odpowiednimi zmiennymi
-    ps_script = base_dir / "specyfikacja.ps1"
-    json_file = base_dir / "specyfikacja.json"
-    md_file = base_dir / "raport_systemowy.md" 
+def collect_audit_data(provider: BaseSystemProvider) -> dict:
+    tasks = {
+        "sys": provider.get_os_info,
+        "cpu": provider.get_cpu_info,
+        "ram": provider.get_ram_info,
+        "m_board": provider.get_motherboard_info,
+        "video": provider.get_gpu_info,
+        "disks": provider.get_disks_info,
+        "network": provider.get_network_info,
+        "ipconfig": provider.get_ip_config,
+        "activ_con": provider.get_active_connections,
+        "sys_monit": provider.get_top_processes,
+        "startup": provider.get_startup_programs,
+    }
 
-# 1. Wywołanie skryptu PowerShell
-#sprawdza czy istnienie plik pod wskazaną ścieżką (pamiętajmy że ps_script to tylko zmienna przypisana przez nas do ścieżki skryptu)
-    if ps_script.exists():
-        print("Zbieranie danych diagnostycznych przez PowerShell...") #
-#Uruchamia to nowy proces zewnętrzny, metoda z improtowanej biblioteki, i czeka aż on się zakończy, do tego czasu program jest "zamrożonyy"
-        subprocess.run(
-#ciąg który nadaje powłoce odpowiednie flagi aby nie wyrzuciło nam w windowsie alertu bezpieczeństwa, a następnie by uruchomiło odpowiedni plik str(...)
-            ["powershell", "-ExecutionPolicy", "Bypass", "-File", str(ps_script)], #
-# sprawdza czy skrypt się wykonuje bez wyrzucania błędów
-            check=True 
-        ) 
-# 2. Inicjalizacja obiektu raportu i wygenerowanie pliku Markdown
-#Inicjalizowanie klasy poprzez instancje i wywołanie konstruktora z argumentem jakim jest ścieżka raportu w json
-    raport = SystemDiagnosticReport(json_file)
-#wywołanie metody która zapisuje zgromadzone do pliku MD
-    raport.save_to_file(md_file)
-    print(f"Raport wygenerowany pomyślnie: {md_file}")
-root = tk.Tk()
-root.title("Narzędzie diagnostyczne PowerShell")
-root.geometry("400x200")
-def raport_systemowy():
-    sys_report()
-    messagebox.showinfo("Sukces", "Raport systemowy został wygenerowany pomyślnie.")
-button = tk.Button(root, text="Generuj raport systemowy", command=raport_systemowy)
-button.pack(pady=20)
+    results = {}
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        future_to_key = {executor.submit(func): key for key, func in tasks.items()}
+        for future in as_completed(future_to_key):
+            key = future_to_key[future]
+            try:
+                results[key] = future.result()
+            except (subprocess.CalledProcessError, json.JSONDecodeError) as err:
+                print(f"[BŁĄD] Sekcja '{key}': {err}")
+                results[key] = []
 
-#idiom sprawdzający czy program może ruszyć, podczas uruchamiania zmienia name na main, wychodzi true i program rusza w świat
+    return results
+
+
+def main() -> None:
+    print("Zbieranie danych systemowych w wątkach...")
+    provider = WindowsProvider()
+    system_data = collect_audit_data(provider)
+
+    builder = ReportBuilder(system_data)
+    writer = ReportWriter(output_dir="./raporty")
+
+    saved_path = writer.save(builder.build_full_markdown())
+    print(f"Raport zapisany: {saved_path}")
+
+
 if __name__ == "__main__":
-#    # Wywołuje główną funkcję sterującą całym procesem diagnostyki
-    root.mainloop()
+    main()
