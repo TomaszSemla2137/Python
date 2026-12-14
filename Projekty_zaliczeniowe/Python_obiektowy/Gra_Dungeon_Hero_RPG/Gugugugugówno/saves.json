@@ -1,0 +1,137 @@
+[
+  {
+    "imie": "Test",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 14,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 13,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 21
+  },
+  {
+    "imie": "Nowy Rycerz",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 12,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 12,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 27
+  },
+  {
+    "imie": "Rycerz_3",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 11,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 11,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 26
+  },
+  {
+    "imie": "Rycerz_4",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 10,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 12,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 27
+  },
+  {
+    "imie": "Rycerz_5",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 12,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 14,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 28
+  },
+  {
+    "imie": "Rycerz_6",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 11,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 14,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 28
+  },
+  {
+    "imie": "Łotrzyk_7",
+    "klasa": "Łotrzyk",
+    "stat": {
+      "sila": 10,
+      "zrecznosc": 14,
+      "spryt": 14,
+      "wytrzymalosc": 10,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Łuk",
+    "pancerz": "Skórznia",
+    "hp": 20
+  },
+  {
+    "imie": "Rycerz_8",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 14,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 11,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 26
+  },
+  {
+    "imie": "Rycerz_9",
+    "klasa": "Rycerz",
+    "stat": {
+      "sila": 14,
+      "zrecznosc": 10,
+      "spryt": 10,
+      "wytrzymalosc": 10,
+      "magia": 10,
+      "sila_woli": 10
+    },
+    "bron": "Miecz_długi",
+    "pancerz": "Kolczuga",
+    "hp": 26
+  }
+]
